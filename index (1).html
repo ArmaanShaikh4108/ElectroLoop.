@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectroLoop • Marketplace Module (Member 2)</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --el-navy: #0B2545;
+      --el-navy-dark: #071930;
+      --el-teal: #00A896;
+      --el-teal-dark: #008C7D;
+      --el-green: #059669;
+      --el-green-bright: #16A34A;
+      --el-bg: #F4F9FA;
+      --el-card: #FFFFFF;
+      --el-border: #D5E8E6;
+      --el-muted: #5C7285;
+      --el-radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--el-bg);
+      color: var(--el-navy);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .el-navbar {
+      background: linear-gradient(135deg, var(--el-navy-dark) 0%, var(--el-navy) 70%, #0E345A 100%);
+      border-bottom: 3px solid var(--el-teal);
+      box-shadow: 0 4px 18px rgba(11, 37, 69, 0.14);
+    }
+
+    .el-brand-wordmark {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .el-brand-electro {
+      color: #FFFFFF;
+    }
+
+    .el-brand-loop {
+      color: var(--el-teal);
+    }
+
+    .el-module-badge {
+      background: rgba(22, 163, 74, 0.18);
+      color: #6EE7B7;
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .el-nav-tab {
+      color: rgba(255, 255, 255, 0.82) !important;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.55rem 1rem !important;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .el-nav-tab:hover {
+      color: #FFFFFF !important;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .el-nav-tab.active {
+      color: #FFFFFF !important;
+      background: var(--el-teal);
+      box-shadow: 0 4px 12px rgba(0, 168, 150, 0.35);
+    }
+
+    .el-back-home {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.86rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.42rem 0.8rem;
+      border-radius: 9px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .el-back-home:hover {
+      color: #FFFFFF;
+      border-color: var(--el-teal);
+      background: rgba(0, 168, 150, 0.15);
+    }
+
+    /* Hero Strip */
+    .el-hero {
+      background: linear-gradient(125deg, var(--el-navy) 0%, #103A5C 55%, #065F46 100%);
+      color: #FFFFFF;
+      border-radius: var(--el-radius);
+      border: 1px solid rgba(0, 168, 150, 0.3);
+      box-shadow: 0 10px 28px rgba(11, 37, 69, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .el-hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(0, 168, 150, 0.28) 0%, rgba(0, 168, 150, 0) 70%);
+      pointer-events: none;
+    }
+
+    .el-kpi-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      transition: transform 0.2s ease;
+    }
+
+    .el-kpi-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .el-kpi-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #FFFFFF;
+    }
+
+    .el-kpi-label {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.82);
+      font-weight: 500;
+      margin-top: 0.2rem;
+    }
+
+    /* Cards & Surfaces */
+    .el-panel {
+      background: var(--el-card);
+      border: 1px solid var(--el-border);
+      border-radius: var(--el-radius);
+      box-shadow: 0 4px 14px rgba(11, 37, 69, 0.04);
+    }
+
+    .product-card {
+      background: var(--el-card);
+      border: 1px solid var(--el-border);
+      border-radius: var(--el-radius);
+      overflow: hidden;
+      transition: all 0.22s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--el-teal);
+      box-shadow: 0 12px 26px rgba(11, 37, 69, 0.1);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      background: linear-gradient(180deg, #EDF6F5 0%, #F8FCFC 100%);
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .img-count-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(11, 37, 69, 0.82);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .price-current {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--el-navy);
+    }
+
+    .price-original {
+      font-size: 0.85rem;
+      color: #8294A5;
+      text-decoration: line-through;
+    }
+
+    .discount-pill {
+      background: #DCFCE7;
+      color: var(--el-green);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.18rem 0.48rem;
+      border-radius: 6px;
+    }
+
+    /* Buttons */
+    .btn-el-teal {
+      background-color: var(--el-teal);
+      border-color: var(--el-teal);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .btn-el-teal:hover, .btn-el-teal:focus {
+      background-color: var(--el-teal-dark);
+      border-color: var(--el-teal-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-el-green {
+      background-color: var(--el-green);
+      border-color: var(--el-green);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .btn-el-green:hover, .btn-el-green:focus {
+      background-color: #047857;
+      border-color: #047857;
+      color: #FFFFFF;
+    }
+
+    .btn-el-navy {
+      background-color: var(--el-navy);
+      border-color: var(--el-navy);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .btn-el-navy:hover, .btn-el-navy:focus {
+      background-color: var(--el-navy-dark);
+      border-color: var(--el-navy-dark);
+      color: #FFFFFF;
+    }
+
+    /* Filter Chips */
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #E6F6F4;
+      color: var(--el-navy);
+      border: 1px solid #B6E3DE;
+      border-radius: 999px;
+      padding: 0.28rem 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: none;
+      background: transparent;
+      color: var(--el-navy);
+      padding: 0;
+      line-height: 1;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .filter-chip button:hover {
+      color: #DC2626;
+    }
+
+    /* Status & Condition Badges */
+    .badge-status-available { background: #DCFCE7; color: #166534; border: 1px solid #BBF7D0; }
+    .badge-status-reserved { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    .badge-status-sold { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
+
+    .badge-cond {
+      background: #EFF6FF;
+      color: #1E40AF;
+      border: 1px solid #BFDBFE;
+      font-weight: 600;
+    }
+
+    /* Dropzone & Image Manager */
+    .el-dropzone {
+      border: 2px dashed var(--el-teal);
+      background: #F0FAF9;
+      border-radius: 12px;
+      padding: 1.4rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .el-dropzone.dragover {
+      background: #D5F3EF;
+      border-color: var(--el-green);
+      transform: scale(1.01);
+    }
+
+    .img-manager-card {
+      border: 1px solid var(--el-border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFFFFF;
+      position: relative;
+      transition: border-color 0.2s ease;
+    }
+
+    .img-manager-card.is-cover {
+      border: 2px solid var(--el-green);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.14);
+    }
+
+    .img-manager-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #EDF6F5;
+      display: block;
+    }
+
+    .cover-ribbon {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--el-green);
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    /* Gallery Lightbox in Product Detail Modal */
+    .gallery-main {
+      background: #EDF6F5;
+      border-radius: 12px;
+      border: 1px solid var(--el-border);
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(11, 37, 69, 0.72);
+      color: #FFFFFF;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .gallery-nav-btn:hover {
+      background: var(--el-teal);
+    }
+
+    .gallery-thumb {
+      width: 72px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: all 0.2s ease;
+      background: #EDF6F5;
+    }
+
+    .gallery-thumb:hover, .gallery-thumb.active {
+      opacity: 1;
+      border-color: var(--el-teal);
+    }
+
+    /* Table */
+    .table-el thead th {
+      background: #EDF6F5;
+      color: var(--el-navy);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 2px solid var(--el-border);
+      white-space: nowrap;
+    }
+
+    .table-el tbody td {
+      vertical-align: middle;
+      border-color: #E7F1F0;
+    }
+
+    .table-thumb {
+      width: 60px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--el-border);
+      background: #EDF6F5;
+    }
+
+    .sortable-th {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .sortable-th:hover {
+      color: var(--el-teal);
+    }
+
+    /* Footer */
+    .el-footer {
+      background: var(--el-navy-dark);
+      color: rgba(255, 255, 255, 0.82);
+      border-top: 3px solid var(--el-teal);
+      margin-top: auto;
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .section-view {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-label {
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--el-navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--el-teal);
+      box-shadow: 0 0 0 0.2rem rgba(0, 168, 150, 0.18);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================
+       TOP NAVBAR
+  ========================== -->
+  <nav class="navbar navbar-expand-lg navbar-dark el-navbar sticky-top py-2">
+    <div class="container">
+      <!-- Inline SVG ElectroLoop Brand Logo -->
+      <a class="navbar-brand d-flex align-items-center gap-2 me-3" href="#buy" onclick="switchSection('buy'); return false;">
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ElectroLoop Logo">
+          <!-- Outer Recycle Circular Arrows -->
+          <path d="M32 6C19.5 6 9.1 14.8 6.6 26.6" stroke="#00A896" stroke-width="5" stroke-linecap="round"/>
+          <polygon points="10,27 2,21 6,33" fill="#00A896"/>
+          <path d="M32 58C44.5 58 54.9 49.2 57.4 37.4" stroke="#16A34A" stroke-width="5" stroke-linecap="round"/>
+          <polygon points="54,37 62,43 58,31" fill="#16A34A"/>
+          <!-- Microchip Core -->
+          <rect x="22" y="22" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#0B2545" stroke-width="2.5"/>
+          <rect x="27" y="27" width="10" height="10" rx="2" fill="#0B2545"/>
+          <!-- Chip Pins -->
+          <line x1="27" y1="16" x2="27" y2="22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="32" y1="16" x2="32" y2="22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="37" y1="16" x2="37" y2="22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="27" y1="42" x2="27" y2="48" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="32" y1="42" x2="32" y2="48" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="37" y1="42" x2="37" y2="48" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="16" y1="27" x2="22" y2="27" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="16" y1="32" x2="22" y2="32" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="16" y1="37" x2="22" y2="37" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="42" y1="27" x2="48" y2="27" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="42" y1="32" x2="48" y2="32" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="42" y1="37" x2="48" y2="37" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="el-brand-wordmark">
+            <span class="el-brand-electro">Electro</span><span class="el-brand-loop">Loop</span>
+          </div>
+          <div class="d-none d-sm-block" style="font-size: 0.65rem; color: rgba(255,255,255,0.72); letter-spacing: 0.05em;">
+            Repair • Reuse • Resell • Recycle
+          </div>
+        </div>
+      </a>
+
+      <span class="el-module-badge d-none d-md-inline-flex align-items-center gap-1 me-auto">
+        <i class="bi bi-cart-check-fill"></i> Marketplace Module (Member 2)
+      </span>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#elNavContent" aria-controls="elNavContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="elNavContent">
+        <ul class="navbar-nav align-items-lg-center gap-1 my-2 my-lg-0 me-lg-3">
+          <li class="nav-item">
+            <a class="nav-link el-nav-tab active" id="tab-buy" onclick="switchSection('buy')">
+              <i class="bi bi-bag-heart me-1"></i> Buy Electronics
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link el-nav-tab" id="tab-sell" onclick="switchSection('sell', true)">
+              <i class="bi bi-plus-circle me-1"></i> Sell a Product
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link el-nav-tab" id="tab-manage" onclick="switchSection('manage')">
+              <i class="bi bi-images me-1"></i> Manage Listings &amp; Images
+            </a>
+          </li>
+        </ul>
+        <!-- Passive integration placeholder for Member 1's homepage -->
+        <a href="#home" class="el-back-home d-inline-flex align-items-center gap-1" title="Placeholder link for Member 1 Homepage integration">
+          <i class="bi bi-arrow-left"></i> Back to Home
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================
+       MAIN CONTENT
+  ========================== -->
+  <main class="container py-4">
+
+    <!-- HERO STRIP WITH LIVE KPI SUMMARY BADGES -->
+    <section class="el-hero p-3 p-md-4 mb-4">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-6">
+          <div class="d-inline-flex align-items-center gap-2 mb-2 px-2 py-1 rounded-pill" style="background: rgba(22,163,74,0.22); border: 1px solid rgba(110,231,183,0.4); font-size: 0.76rem; font-weight: 600; color: #A7F3D0;">
+            <i class="bi bi-recycle"></i> Give Electronics a Second Life
+          </div>
+          <h1 class="h3 fw-bold mb-1">ElectroLoop Marketplace</h1>
+          <p class="mb-0 text-white-50 small">
+            Buy certified refurbished tech, sell unused devices, manage multi-image product galleries, and keep e-waste out of landfills.
+          </p>
+        </div>
+        <div class="col-lg-6">
+          <div class="row g-2">
+            <div class="col-6 col-sm-3">
+              <div class="el-kpi-card text-center">
+                <div class="el-kpi-value" id="kpi-total">0</div>
+                <div class="el-kpi-label">Total Listings</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div class="el-kpi-card text-center">
+                <div class="el-kpi-value text-success-emphasis" style="color: #6EE7B7 !important;" id="kpi-available">0</div>
+                <div class="el-kpi-label">Available Now</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div class="el-kpi-card text-center">
+                <div class="el-kpi-value" style="color: #FDE68A !important;" id="kpi-sold">0</div>
+                <div class="el-kpi-label">Sold / Reused</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div class="el-kpi-card text-center">
+                <div class="el-kpi-value" style="color: #5EEAD4 !important;" id="kpi-images">0</div>
+                <div class="el-kpi-label">Images Managed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 1: BUY ELECTRONICS (Grid + Filters)
+    =========================================== -->
+    <section id="view-buy" class="section-view active">
+      <!-- Search & Filter Panel -->
+      <div class="el-panel p-3 p-md-4 mb-4">
+        <div class="row g-3 align-items-end">
+          <!-- Search -->
+          <div class="col-md-6 col-lg-4">
+            <label for="filter-search" class="form-label"><i class="bi bi-search me-1 text-teal"></i> Search Products</label>
+            <div class="input-group">
+              <input type="text" id="filter-search" class="form-control" placeholder="Title, brand, category, city, seller..." oninput="applyFilters()" />
+              <button class="btn btn-outline-secondary" type="button" onclick="document.getElementById('filter-search').value=''; applyFilters();" title="Clear search">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Category -->
+          <div class="col-6 col-md-3 col-lg-2">
+            <label for="filter-category" class="form-label">Category</label>
+            <select id="filter-category" class="form-select" onchange="applyFilters()">
+              <option value="">All Categories</option>
+              <option value="Smartphones">Smartphones</option>
+              <option value="Laptops">Laptops</option>
+              <option value="Tablets">Tablets</option>
+              <option value="Audio & Wearables">Audio & Wearables</option>
+              <option value="PC Components & Parts">PC Components & Parts</option>
+              <option value="Gaming">Gaming</option>
+              <option value="IoT & Electronics Kits">IoT & Electronics Kits</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+          </div>
+
+          <!-- Condition -->
+          <div class="col-6 col-md-3 col-lg-2">
+            <label for="filter-condition" class="form-label">Condition</label>
+            <select id="filter-condition" class="form-select" onchange="applyFilters()">
+              <option value="">All Conditions</option>
+              <option value="Refurbished">Refurbished</option>
+              <option value="Like New">Like New</option>
+              <option value="Good">Good</option>
+              <option value="Used">Used</option>
+              <option value="For Parts">For Parts</option>
+            </select>
+          </div>
+
+          <!-- Status -->
+          <div class="col-6 col-md-3 col-lg-2">
+            <label for="filter-status" class="form-label">Status</label>
+            <select id="filter-status" class="form-select" onchange="applyFilters()">
+              <option value="">All Status</option>
+              <option value="Available">Available</option>
+              <option value="Reserved">Reserved</option>
+              <option value="Sold">Sold</option>
+            </select>
+          </div>
+
+          <!-- Sort -->
+          <div class="col-6 col-md-3 col-lg-2">
+            <label for="filter-sort" class="form-label">Sort By</label>
+            <select id="filter-sort" class="form-select" onchange="applyFilters()">
+              <option value="newest">Newest First</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="title-asc">Title: A–Z</option>
+            </select>
+          </div>
+
+          <!-- Price Preset -->
+          <div class="col-md-4 col-lg-3">
+            <label for="filter-price-preset" class="form-label">Price Range (₹)</label>
+            <select id="filter-price-preset" class="form-select" onchange="handlePricePresetChange()">
+              <option value="">All Prices</option>
+              <option value="0-5000">Under ₹5,000</option>
+              <option value="5000-20000">₹5,000 – ₹20,000</option>
+              <option value="20000-50000">₹20,000 – ₹50,000</option>
+              <option value="50000-9999999">Above ₹50,000</option>
+            </select>
+          </div>
+
+          <!-- Min / Max Inputs -->
+          <div class="col-6 col-md-4 col-lg-2">
+            <label for="filter-min-price" class="form-label">Min ₹</label>
+            <input type="number" id="filter-min-price" class="form-control" placeholder="e.g. 2000" min="0" oninput="clearPresetAndFilter()" />
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <label for="filter-max-price" class="form-label">Max ₹</label>
+            <input type="number" id="filter-max-price" class="form-control" placeholder="e.g. 40000" min="0" oninput="clearPresetAndFilter()" />
+          </div>
+
+          <!-- Clear & Counter -->
+          <div class="col-lg-5 d-flex flex-wrap align-items-center justify-content-lg-end gap-2 pt-2">
+            <span class="small fw-semibold text-muted me-auto me-lg-2" id="results-counter">Showing 0 of 0 products</span>
+            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="clearAllFilters(true)">
+              <i class="bi bi-arrow-counterclockwise me-1"></i> Clear All Filters
+            </button>
+            <button type="button" class="btn btn-el-green btn-sm" onclick="switchSection('sell', true)">
+              <i class="bi bi-plus-lg me-1"></i> Sell Product
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Filter Chips -->
+        <div id="active-filter-chips" class="d-flex flex-wrap gap-2 mt-3 pt-2 border-top d-none"></div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="products-grid" class="row g-4"></div>
+
+      <!-- Friendly Empty State -->
+      <div id="empty-state" class="el-panel text-center py-5 px-3 d-none">
+        <i class="bi bi-search-heart display-4 text-muted"></i>
+        <h4 class="mt-3 fw-bold">No matching electronics found</h4>
+        <p class="text-muted mb-3">Try adjusting your search keywords, price range, or filter selections.</p>
+        <button class="btn btn-el-teal" onclick="clearAllFilters(true)">
+          <i class="bi bi-arrow-counterclockwise me-1"></i> Reset All Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 2: SELL A PRODUCT (Add / Edit Form)
+    =========================================== -->
+    <section id="view-sell" class="section-view">
+      <div class="el-panel p-3 p-md-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-4 border-bottom">
+          <div>
+            <h2 class="h4 fw-bold mb-1" id="form-heading">
+              <i class="bi bi-plus-circle-fill text-success me-2"></i>List a New Electronic Product
+            </h2>
+            <p class="text-muted small mb-0">Fill in product specifications and attach multiple images to help buyers inspect your device.</p>
+          </div>
+          <button type="button" class="btn btn-outline-secondary btn-sm" onclick="cancelEditAndGoBack()">
+            <i class="bi bi-arrow-left me-1"></i> Back to Marketplace
+          </button>
+        </div>
+
+        <form id="product-form" onsubmit="handleProductSubmit(event)">
+          <input type="hidden" id="prod-id" />
+
+          <div class="row g-3">
+            <!-- Basic Info -->
+            <div class="col-md-8">
+              <label for="prod-title" class="form-label">Product Title <span class="text-danger">*</span></label>
+              <input type="text" id="prod-title" class="form-control" placeholder="e.g. Dell Latitude 5420 Laptop (i5 11th Gen, 16GB RAM)" required />
+            </div>
+            <div class="col-md-4">
+              <label for="prod-brand" class="form-label">Brand <span class="text-danger">*</span></label>
+              <input type="text" id="prod-brand" class="form-control" placeholder="e.g. Dell, OnePlus, Sony" required />
+            </div>
+
+            <div class="col-sm-6 col-md-4">
+              <label for="prod-category" class="form-label">Category <span class="text-danger">*</span></label>
+              <select id="prod-category" class="form-select" required>
+                <option value="Smartphones">Smartphones</option>
+                <option value="Laptops">Laptops</option>
+                <option value="Tablets">Tablets</option>
+                <option value="Audio & Wearables">Audio & Wearables</option>
+                <option value="PC Components & Parts">PC Components & Parts</option>
+                <option value="Gaming">Gaming</option>
+                <option value="IoT & Electronics Kits">IoT & Electronics Kits</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <label for="prod-condition" class="form-label">Condition <span class="text-danger">*</span></label>
+              <select id="prod-condition" class="form-select" required>
+                <option value="Refurbished">Refurbished</option>
+                <option value="Like New">Like New</option>
+                <option value="Good">Good</option>
+                <option value="Used">Used</option>
+                <option value="For Parts">For Parts</option>
+              </select>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <label for="prod-status" class="form-label">Listing Status <span class="text-danger">*</span></label>
+              <select id="prod-status" class="form-select" required>
+                <option value="Available">Available</option>
+                <option value="Reserved">Reserved</option>
+                <option value="Sold">Sold</option>
+              </select>
+            </div>
+
+            <!-- Pricing -->
+            <div class="col-sm-6 col-md-4">
+              <label for="prod-price" class="form-label">Selling Price (₹ INR) <span class="text-danger">*</span></label>
+              <input type="number" id="prod-price" class="form-control" min="0" step="1" placeholder="e.g. 28500" required />
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <label for="prod-original-price" class="form-label">Original Price (Optional ₹)</label>
+              <input type="number" id="prod-original-price" class="form-control" min="0" step="1" placeholder="e.g. 68000" />
+            </div>
+            <div class="col-md-4">
+              <label for="prod-location" class="form-label">City / Location <span class="text-danger">*</span></label>
+              <input type="text" id="prod-location" class="form-control" placeholder="e.g. Pune, Maharashtra" required />
+            </div>
+
+            <!-- Seller Info -->
+            <div class="col-md-6">
+              <label for="prod-seller-name" class="form-label">Seller Name <span class="text-danger">*</span></label>
+              <input type="text" id="prod-seller-name" class="form-control" placeholder="e.g. Aarav Deshmukh" required />
+            </div>
+            <div class="col-md-6">
+              <label for="prod-seller-contact" class="form-label">Seller Contact / Email <span class="text-danger">*</span></label>
+              <input type="text" id="prod-seller-contact" class="form-control" placeholder="e.g. aarav@example.com / +91 98765 43210" required />
+            </div>
+
+            <!-- Warranty & Description -->
+            <div class="col-12">
+              <label for="prod-warranty" class="form-label">Warranty / Testing Note</label>
+              <input type="text" id="prod-warranty" class="form-control" placeholder="e.g. 6 months seller testing warranty, battery health 89%, original charger included" />
+            </div>
+            <div class="col-12">
+              <label for="prod-description" class="form-label">Description &amp; Specifications <span class="text-danger">*</span></label>
+              <textarea id="prod-description" class="form-control" rows="3" placeholder="Describe specs, cosmetic condition, included accessories, and any recent repairs..." required></textarea>
+            </div>
+          </div>
+
+          <!-- Inline Product Image Manager Widget -->
+          <div class="mt-4 pt-4 border-top">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <div>
+                <h3 class="h5 fw-bold mb-0"><i class="bi bi-images text-success me-2"></i>Product Image Manager</h3>
+                <div class="text-muted small">Upload multiple photos (compressed to ~800px JPEG for localStorage) or add by image URL. The first image is used as the <strong>Cover</strong>.</div>
+              </div>
+              <span class="badge bg-light text-dark border" id="form-img-count">0 images attached</span>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <!-- Drag & Drop / File Upload -->
+              <div class="col-md-7">
+                <div class="el-dropzone" id="form-dropzone" onclick="document.getElementById('form-file-input').click()">
+                  <i class="bi bi-cloud-arrow-up fs-2 text-success"></i>
+                  <div class="fw-semibold mt-1">Click to upload or drag &amp; drop product images here</div>
+                  <div class="text-muted small">Supports JPG, PNG, WebP • Auto-resized for fast storage</div>
+                  <input type="file" id="form-file-input" accept="image/*" multiple class="d-none" onchange="handleFileUpload(this.files, 'form')" />
+                </div>
+              </div>
+              <!-- Add by URL -->
+              <div class="col-md-5 d-flex flex-column justify-content-center">
+                <label for="form-img-url" class="form-label">Or Add Image by URL</label>
+                <div class="input-group mb-2">
+                  <input type="url" id="form-img-url" class="form-control" placeholder="https://example.com/photo.jpg" />
+                  <button class="btn btn-el-teal" type="button" onclick="handleAddImageUrl('form')">
+                    <i class="bi bi-plus-lg"></i> Add
+                  </button>
+                </div>
+                <input type="text" id="form-img-caption" class="form-control form-control-sm" placeholder="Optional caption (e.g. Back panel view)" />
+              </div>
+            </div>
+
+            <!-- Thumbnail Manager Grid -->
+            <div id="form-images-grid" class="row g-3"></div>
+          </div>
+
+          <!-- Submit Actions -->
+          <div class="d-flex flex-wrap justify-content-end gap-2 mt-4 pt-3 border-top">
+            <button type="button" class="btn btn-outline-secondary" onclick="resetProductForm()">
+              <i class="bi bi-eraser me-1"></i> Reset Form
+            </button>
+            <button type="submit" class="btn btn-el-green px-4" id="form-submit-btn">
+              <i class="bi bi-check2-circle me-1"></i> Publish Product
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 3: MANAGE LISTINGS & IMAGES (Table)
+    =========================================== -->
+    <section id="view-manage" class="section-view">
+      <div class="el-panel p-3 p-md-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div>
+            <h2 class="h4 fw-bold mb-1"><i class="bi bi-table text-success me-2"></i>Manage Listings &amp; Product Images</h2>
+            <p class="text-muted small mb-0">Quickly update status, reorder or replace images, edit specs, or delete listings.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-outline-danger btn-sm" onclick="openConfirmResetModal()">
+              <i class="bi bi-arrow-clockwise me-1"></i> Reset Demo Data
+            </button>
+            <button type="button" class="btn btn-el-green btn-sm" onclick="switchSection('sell', true)">
+              <i class="bi bi-plus-lg me-1"></i> Add New Product
+            </button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-el table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th class="sortable-th" onclick="sortTableBy('category')">Category <i class="bi bi-arrow-down-up ms-1 small"></i></th>
+                <th class="sortable-th" onclick="sortTableBy('price')">Price (₹) <i class="bi bi-arrow-down-up ms-1 small"></i></th>
+                <th>Status</th>
+                <th>Images</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="manage-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+  <footer class="el-footer py-3 mt-5">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2 small">
+      <div>
+        <strong class="text-white">ElectroLoop</strong> • Marketplace Module (Member 2) • <span style="color: #6EE7B7;">Repair • Reuse • Resell • Recycle</span>
+      </div>
+      <div class="text-white-50">
+        Client-side demo storage (localStorage) • Ready for Member 3 Flask API integration
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       MODAL 1: PRODUCT DETAIL & LIGHTBOX GALLERY
+  =========================================== -->
+  <div class="modal fade" id="productDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 16px; overflow: hidden;">
+        <div class="modal-header text-white" style="background: var(--el-navy);">
+          <div>
+            <h5 class="modal-title fw-bold mb-0" id="detail-title">Product Title</h5>
+            <div class="small text-white-50" id="detail-subtitle">Brand • Category</div>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-3 p-md-4">
+          <div class="row g-4">
+            <!-- Gallery / Lightbox -->
+            <div class="col-md-6">
+              <div class="gallery-main mb-2">
+                <img id="gallery-main-img" src="" alt="Product Preview" />
+                <button class="gallery-nav-btn" style="left: 10px;" onclick="stepGallery(-1)" title="Previous image">
+                  <i class="bi bi-chevron-left"></i>
+                </button>
+                <button class="gallery-nav-btn" style="right: 10px;" onclick="stepGallery(1)" title="Next image">
+                  <i class="bi bi-chevron-right"></i>
+                </button>
+              </div>
+              <div class="small text-muted text-center mb-2" id="gallery-caption">Image caption</div>
+              <div class="d-flex flex-wrap gap-2 justify-content-center" id="gallery-thumbs"></div>
+            </div>
+
+            <!-- Details & Inquiry -->
+            <div class="col-md-6 d-flex flex-column">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <span class="badge badge-cond" id="detail-condition">Refurbished</span>
+                <span class="badge" id="detail-status">Available</span>
+                <span class="discount-pill d-none" id="detail-discount"></span>
+              </div>
+
+              <div class="d-flex align-items-baseline gap-2 mb-3">
+                <span class="price-current fs-3" id="detail-price">₹0</span>
+                <span class="price-original" id="detail-original-price"></span>
+              </div>
+
+              <p class="small text-secondary mb-3" id="detail-description"></p>
+
+              <div class="p-3 rounded-3 mb-3" style="background: #F4F9FA; border: 1px solid var(--el-border); font-size: 0.86rem;">
+                <div class="mb-1"><i class="bi bi-shield-check text-success me-2"></i><strong>Warranty / Note:</strong> <span id="detail-warranty"></span></div>
+                <div class="mb-1"><i class="bi bi-geo-alt text-danger me-2"></i><strong>Location:</strong> <span id="detail-location"></span></div>
+                <div class="mb-1"><i class="bi bi-person-badge text-primary me-2"></i><strong>Seller:</strong> <span id="detail-seller"></span></div>
+                <div><i class="bi bi-envelope text-secondary me-2"></i><strong>Contact:</strong> <span id="detail-contact"></span></div>
+              </div>
+
+              <!-- Quick Demo Inquiry / Reserve Action -->
+              <div class="mt-auto">
+                <div class="d-grid gap-2">
+                  <button class="btn btn-el-green" id="detail-inquire-btn" onclick="sendDemoInquiry()">
+                    <i class="bi bi-chat-dots-fill me-1"></i> Buy / Send Inquiry to Seller
+                  </button>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline-primary btn-sm flex-fill" onclick="openImageManagerFromDetail()">
+                      <i class="bi bi-images me-1"></i> Manage Images
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm flex-fill" onclick="editFromDetail()">
+                      <i class="bi bi-pencil me-1"></i> Edit Listing
+                    </button>
+                  </div>
+                </div>
+                <div id="inquiry-confirmation" class="alert alert-success py-2 px-3 small mt-2 mb-0 d-none">
+                  <i class="bi bi-check-circle-fill me-1"></i> Demo inquiry sent! You can also mark this item as Reserved.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 2: STANDALONE MANAGE IMAGES MODAL
+  =========================================== -->
+  <div class="modal fade" id="imageManagerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
+        <div class="modal-header text-white" style="background: var(--el-navy);">
+          <div>
+            <h5 class="modal-title fw-bold mb-0"><i class="bi bi-images me-2"></i>Manage Product Images</h5>
+            <div class="small text-white-50" id="img-modal-product-name">Product Name</div>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-3 p-md-4">
+          <div class="row g-3 mb-3">
+            <div class="col-md-7">
+              <div class="el-dropzone" id="modal-dropzone" onclick="document.getElementById('modal-file-input').click()">
+                <i class="bi bi-cloud-arrow-up fs-3 text-success"></i>
+                <div class="fw-semibold small mt-1">Click or drag &amp; drop to upload images</div>
+                <input type="file" id="modal-file-input" accept="image/*" multiple class="d-none" onchange="handleFileUpload(this.files, 'modal')" />
+              </div>
+            </div>
+            <div class="col-md-5 d-flex flex-column justify-content-center">
+              <label for="modal-img-url" class="form-label">Add Image URL</label>
+              <div class="input-group mb-2">
+                <input type="url" id="modal-img-url" class="form-control form-control-sm" placeholder="https://..." />
+                <button class="btn btn-el-teal btn-sm" type="button" onclick="handleAddImageUrl('modal')">Add</button>
+              </div>
+              <input type="text" id="modal-img-caption" class="form-control form-control-sm" placeholder="Optional caption" />
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small fw-semibold text-muted">Drag/click arrows to reorder • Index 0 is the Cover Image</span>
+            <span class="badge bg-light text-dark border" id="modal-img-count">0 images</span>
+          </div>
+          <div id="modal-images-grid" class="row g-3"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-el-green" onclick="saveModalImages()">
+            <i class="bi bi-check2-circle me-1"></i> Save Image Changes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 3: CONFIRM DELETE / RESET
+  =========================================== -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content border-0 shadow" style="border-radius: 14px;">
+        <div class="modal-header border-0 pb-0">
+          <h6 class="modal-title fw-bold text-danger" id="confirm-modal-title"><i class="bi bi-exclamation-triangle-fill me-1"></i> Confirm Action</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body small text-secondary" id="confirm-modal-body">Are you sure?</div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger btn-sm" id="confirm-modal-btn">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container" style="z-index: 1090;"></div>
+
+  <!-- Bootstrap 5.3 Bundle JS (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* =========================================================================
+       1. INLINE SVG PRODUCT ILLUSTRATION GENERATOR (Offline-safe data URIs)
+       Generates crisp, distinct SVG product visuals with angle/variant labels
+       so every seeded product has 2–3 working gallery images with zero broken URLs.
+    ========================================================================== */
+    function makeSvgIllustration(title, subtitle, accentHex, bgHex, iconType) {
+      let iconSvg = '';
+      if (iconType === 'laptop') {
+        iconSvg = `
+          <rect x="170" y="95" width="300" height="175" rx="12" fill="#0B2545" stroke="${accentHex}" stroke-width="5"/>
+          <rect x="184" y="109" width="272" height="147" rx="6" fill="#E6F6F4"/>
+          <circle cx="320" cy="182" r="24" fill="${accentHex}" opacity="0.22"/>
+          <path d="M130 278 H510 L488 302 H152 Z" fill="#0B2545"/>
+          <rect x="285" y="280" width="70" height="6" rx="3" fill="${accentHex}"/>
+        `;
+      } else if (iconType === 'phone') {
+        iconSvg = `
+          <rect x="255" y="65" width="130" height="250" rx="22" fill="#0B2545" stroke="${accentHex}" stroke-width="5"/>
+          <rect x="267" y="85" width="106" height="205" rx="12" fill="#E6F6F4"/>
+          <circle cx="320" cy="76" r="3" fill="#FFFFFF"/>
+          <circle cx="320" cy="185" r="28" fill="${accentHex}" opacity="0.22"/>
+          <rect x="295" y="298" width="50" height="5" rx="2.5" fill="${accentHex}"/>
+        `;
+      } else if (iconType === 'tablet') {
+        iconSvg = `
+          <rect x="210" y="75" width="220" height="230" rx="18" fill="#0B2545" stroke="${accentHex}" stroke-width="5"/>
+          <rect x="224" y="93" width="192" height="190" rx="8" fill="#E6F6F4"/>
+          <circle cx="320" cy="294" r="5" fill="${accentHex}"/>
+          <rect x="265" y="150" width="110" height="75" rx="8" fill="${accentHex}" opacity="0.2"/>
+        `;
+      } else if (iconType === 'audio') {
+        iconSvg = `
+          <path d="M235 205 V170 C235 120 405 120 405 170 V205" fill="none" stroke="#0B2545" stroke-width="18" stroke-linecap="round"/>
+          <rect x="212" y="185" width="46" height="92" rx="18" fill="${accentHex}"/>
+          <rect x="382" y="185" width="46" height="92" rx="18" fill="${accentHex}"/>
+          <rect x="224" y="198" width="22" height="66" rx="10" fill="#0B2545"/>
+          <rect x="394" y="198" width="22" height="66" rx="10" fill="#0B2545"/>
+        `;
+      } else if (iconType === 'gpu') {
+        iconSvg = `
+          <rect x="145" y="125" width="350" height="135" rx="12" fill="#0B2545" stroke="${accentHex}" stroke-width="5"/>
+          <circle cx="245" cy="192" r="44" fill="#1E3A5F" stroke="${accentHex}" stroke-width="4"/>
+          <circle cx="395" cy="192" r="44" fill="#1E3A5F" stroke="${accentHex}" stroke-width="4"/>
+          <circle cx="245" cy="192" r="14" fill="${accentHex}"/>
+          <circle cx="395" cy="192" r="14" fill="${accentHex}"/>
+          <rect x="190" y="260" width="120" height="14" rx="3" fill="${accentHex}"/>
+        `;
+      } else if (iconType === 'keyboard') {
+        iconSvg = `
+          <rect x="140" y="135" width="360" height="120" rx="14" fill="#0B2545" stroke="${accentHex}" stroke-width="5"/>
+          <g fill="#E6F6F4">
+            <rect x="160" y="155" width="28" height="20" rx="4"/><rect x="196" y="155" width="28" height="20" rx="4"/>
+            <rect x="232" y="155" width="28" height="20" rx="4"/><rect x="268" y="155" width="28" height="20" rx="4"/>
+            <rect x="304" y="155" width="28" height="20" rx="4"/><rect x="340" y="155" width="28" height="20" rx="4"/>
+            <rect x="376" y="155" width="28" height="20" rx="4"/><rect x="412" y="155" width="68" height="20" rx="4"/>
+            <rect x="160" y="185" width="44" height="20" rx="4"/><rect x="212" y="185" width="28" height="20" rx="4"/>
+            <rect x="248" y="185" width="28" height="20" rx="4"/><rect x="284" y="185" width="28" height="20" rx="4"/>
+            <rect x="320" y="185" width="28" height="20" rx="4"/><rect x="356" y="185" width="28" height="20" rx="4"/>
+            <rect x="392" y="185" width="88" height="20" rx="4"/>
+            <rect x="160" y="215" width="60" height="20" rx="4"/><rect x="228" y="215" width="180" height="20" rx="4" fill="${accentHex}"/>
+            <rect x="416" y="215" width="64" height="20" rx="4"/>
+          </g>
+        `;
+      } else if (iconType === 'iot') {
+        iconSvg = `
+          <rect x="195" y="110" width="250" height="160" rx="14" fill="#059669" stroke="#0B2545" stroke-width="5"/>
+          <rect x="285" y="155" width="70" height="70" rx="6" fill="#0B2545"/>
+          <rect x="215" y="128" width="150" height="16" rx="3" fill="#FDE68A"/>
+          <circle cx="415" cy="145" r="10" fill="#E6F6F4"/>
+          <circle cx="415" cy="185" r="10" fill="#E6F6F4"/>
+          <rect x="215" y="242" width="44" height="18" rx="3" fill="#CBD5E1"/>
+        `;
+      } else {
+        // smartwatch
+        iconSvg = `
+          <rect x="285" y="65" width="70" height="70" rx="12" fill="${accentHex}"/>
+          <rect x="285" y="245" width="70" height="70" rx="12" fill="${accentHex}"/>
+          <rect x="255" y="120" width="130" height="140" rx="28" fill="#0B2545" stroke="#FFFFFF" stroke-width="4"/>
+          <rect x="270" y="135" width="100" height="110" rx="20" fill="#E6F6F4"/>
+          <text x="320" y="198" text-anchor="middle" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#0B2545">10:09</text>
+        `;
+      }
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${bgHex}"/>
+              <stop offset="100%" stop-color="#FFFFFF"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="400" fill="url(#g)"/>
+          <circle cx="570" cy="60" r="95" fill="${accentHex}" opacity="0.1"/>
+          <circle cx="70" cy="340" r="80" fill="#0B2545" opacity="0.06"/>
+          ${iconSvg}
+          <text x="320" y="348" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="800" fill="#0B2545">${title}</text>
+          <text x="320" y="374" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="${accentHex}">${subtitle}</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+    }
+
+    const PLACEHOLDER_IMG = makeSvgIllustration('No Image Available', 'Upload or add an image URL', '#00A896', '#EDF6F5', 'iot');
+
+    /* =========================================================================
+       2. PRE-SEEDED DEMO PRODUCTS (8 Realistic ₹ INR Refurbished Electronics)
+    ========================================================================== */
+    function getSeedProducts() {
+      const now = Date.now();
+      return [
+        {
+          id: 'el-101',
+          title: 'Dell Latitude 5420 Business Laptop',
+          brand: 'Dell',
+          category: 'Laptops',
+          condition: 'Refurbished',
+          price: 28500,
+          originalPrice: 68000,
+          status: 'Available',
+          location: 'Pune, Maharashtra',
+          sellerName: 'Aarav Deshmukh',
+          sellerContact: 'aarav.d@electroloop.demo',
+          warranty: '6 months seller testing warranty • Battery health 89%',
+          description: 'Intel Core i5 11th Gen, 16GB DDR4 RAM, 512GB NVMe SSD, 14" FHD Anti-glare display. Fresh thermal paste applied and Windows 11 Pro activated.',
+          createdAt: now - 100000,
+          images: [
+            { url: makeSvgIllustration('Dell Latitude 5420', 'Front View • 14" FHD', '#00A896', '#E6F6F4', 'laptop'), caption: 'Front Display & Keyboard View' },
+            { url: makeSvgIllustration('Dell Latitude 5420', 'Ports & Side Profile', '#059669', '#ECFDF5', 'laptop'), caption: 'USB-C / HDMI Ports Side' },
+            { url: makeSvgIllustration('Dell Latitude 5420', 'Original 65W Charger', '#0B2545', '#EEF2FF', 'laptop'), caption: 'Included Original Charger' }
+          ]
+        },
+        {
+          id: 'el-102',
+          title: 'OnePlus 11R 5G (16GB / 256GB)',
+          brand: 'OnePlus',
+          category: 'Smartphones',
+          condition: 'Like New',
+          price: 24999,
+          originalPrice: 44999,
+          status: 'Available',
+          location: 'Chhatrapati Sambhajinagar, MH',
+          sellerName: 'Sneha Kulkarni',
+          sellerContact: '+91 98230 11223',
+          warranty: '3 months remaining brand warranty • 100W SuperVOOC box',
+          description: 'Galactic Silver edition, Snapdragon 8+ Gen 1, spotless AMOLED 120Hz screen with tempered glass installed since day one.',
+          createdAt: now - 200000,
+          images: [
+            { url: makeSvgIllustration('OnePlus 11R 5G', 'Front AMOLED 120Hz', '#00A896', '#E6F6F4', 'phone'), caption: 'Front Screen View' },
+            { url: makeSvgIllustration('OnePlus 11R 5G', 'Back Camera Module', '#16A34A', '#F0FDF4', 'phone'), caption: 'Galactic Silver Rear' }
+          ]
+        },
+        {
+          id: 'el-103',
+          title: 'Apple iPad 9th Gen (64GB Wi-Fi)',
+          brand: 'Apple',
+          category: 'Tablets',
+          condition: 'Good',
+          price: 17500,
+          originalPrice: 30900,
+          status: 'Reserved',
+          location: 'Mumbai, Maharashtra',
+          sellerName: 'Rohan Joshi',
+          sellerContact: 'rohan.j@electroloop.demo',
+          warranty: 'Tested & verified • Zero dead pixels',
+          description: 'Space Grey 10.2-inch Retina display. Great for students and note-taking. Minor micro-scratch on back casing, screen is immaculate.',
+          createdAt: now - 300000,
+          images: [
+            { url: makeSvgIllustration('Apple iPad 9th Gen', '10.2" Retina Display', '#0B2545', '#F1F5F9', 'tablet'), caption: 'Screen & Home Button' },
+            { url: makeSvgIllustration('Apple iPad 9th Gen', 'Space Grey Back', '#00A896', '#E6F6F4', 'tablet'), caption: 'Rear Aluminium Body' }
+          ]
+        },
+        {
+          id: 'el-104',
+          title: 'Sony WH-1000XM4 ANC Headphones',
+          brand: 'Sony',
+          category: 'Audio & Wearables',
+          condition: 'Refurbished',
+          price: 13800,
+          originalPrice: 29990,
+          status: 'Available',
+          location: 'Bengaluru, Karnataka',
+          sellerName: 'Meera Nair',
+          sellerContact: 'meera.n@electroloop.demo',
+          warranty: 'Ear pads replaced new • 3 months testing warranty',
+          description: 'Industry-leading active noise cancellation, 30-hour battery life, multipoint Bluetooth. Comes with hard carrying case and flight adapter.',
+          createdAt: now - 400000,
+          images: [
+            { url: makeSvgIllustration('Sony WH-1000XM4', 'Matte Black • ANC', '#00A896', '#E6F6F4', 'audio'), caption: 'Left & Right Earcups' },
+            { url: makeSvgIllustration('Sony WH-1000XM4', 'New Cushions & Case', '#059669', '#ECFDF5', 'audio'), caption: 'Replaced Memory Foam Pads' }
+          ]
+        },
+        {
+          id: 'el-105',
+          title: 'NVIDIA GeForce RTX 3060 12GB GPU',
+          brand: 'NVIDIA',
+          category: 'PC Components & Parts',
+          condition: 'Used',
+          price: 18900,
+          originalPrice: 34500,
+          status: 'Available',
+          location: 'Hyderabad, Telangana',
+          sellerName: 'Vikram Rao',
+          sellerContact: '+91 97011 44556',
+          warranty: 'FurMark stress-tested (68°C max) • 1 month return guarantee',
+          description: 'Dual-fan OC edition used strictly for casual gaming and Blender rendering. Cleaned with compressed air, never used for mining.',
+          createdAt: now - 500000,
+          images: [
+            { url: makeSvgIllustration('RTX 3060 12GB', 'Dual-Fan OC Edition', '#16A34A', '#F0FDF4', 'gpu'), caption: 'Dual Cooling Fans' },
+            { url: makeSvgIllustration('RTX 3060 12GB', 'PCIe & DisplayPorts', '#0B2545', '#EEF2FF', 'gpu'), caption: 'Connector Side View' }
+          ]
+        },
+        {
+          id: 'el-106',
+          title: 'Keychron K2 Wireless Mechanical Keyboard',
+          brand: 'Keychron',
+          category: 'Accessories',
+          condition: 'Like New',
+          price: 4800,
+          originalPrice: 8999,
+          status: 'Available',
+          location: 'Nashik, Maharashtra',
+          sellerName: 'Tanvi Patil',
+          sellerContact: 'tanvi.p@electroloop.demo',
+          warranty: 'Original USB-C cable & keycap puller included',
+          description: 'Gateron Brown tactile switches, 75% compact layout, Mac & Windows keycaps, white backlight, connects up to 3 Bluetooth devices.',
+          createdAt: now - 600000,
+          images: [
+            { url: makeSvgIllustration('Keychron K2', '75% Wireless • Brown', '#00A896', '#E6F6F4', 'keyboard'), caption: 'Top Keycap Layout' },
+            { url: makeSvgIllustration('Keychron K2', 'Mac & Win Keycaps', '#059669', '#ECFDF5', 'keyboard'), caption: 'Included Spare Keycaps' }
+          ]
+        },
+        {
+          id: 'el-107',
+          title: 'Raspberry Pi 4 Model B (4GB) Starter Kit',
+          brand: 'Raspberry Pi',
+          category: 'IoT & Electronics Kits',
+          condition: 'Good',
+          price: 4200,
+          originalPrice: 7200,
+          status: 'Sold',
+          location: 'Nagpur, Maharashtra',
+          sellerName: 'Aditya Shinde',
+          sellerContact: 'aditya.s@electroloop.demo',
+          warranty: 'All GPIO pins tested OK • Includes 32GB microSD',
+          description: 'Complete IoT lab kit with aluminum heatsink case, cooling fan, official 5V/3A Type-C power supply, and micro-HDMI cable.',
+          createdAt: now - 700000,
+          images: [
+            { url: makeSvgIllustration('Raspberry Pi 4 (4GB)', 'GPIO Tested • Kit', '#059669', '#ECFDF5', 'iot'), caption: 'Board & GPIO Header' },
+            { url: makeSvgIllustration('Raspberry Pi 4 Kit', 'Case + Power Supply', '#0B2545', '#F1F5F9', 'iot'), caption: 'Accessories Bundle' }
+          ]
+        },
+        {
+          id: 'el-108',
+          title: 'Apple Watch SE 2nd Gen (40mm GPS)',
+          brand: 'Apple',
+          category: 'Audio & Wearables',
+          condition: 'Refurbished',
+          price: 15900,
+          originalPrice: 29900,
+          status: 'Available',
+          location: 'Ahmedabad, Gujarat',
+          sellerName: 'Priya Shah',
+          sellerContact: 'priya.s@electroloop.demo',
+          warranty: 'Battery health 94% • Magnetic charger included',
+          description: 'Starlight Aluminum case with clean sport band. Crash detection, heart rate monitor, water-resistant, factory reset and iCloud unlocked.',
+          createdAt: now - 800000,
+          images: [
+            { url: makeSvgIllustration('Apple Watch SE 2', '40mm GPS • Starlight', '#00A896', '#E6F6F4', 'watch'), caption: 'Watch Face & Crown' },
+            { url: makeSvgIllustration('Apple Watch SE 2', 'Strap & Sensor Back', '#16A34A', '#F0FDF4', 'watch'), caption: 'Optical Heart Sensor' }
+          ]
+        }
+      ];
+    }
+
+    /* =========================================================================
+       3. PRODUCT STORE (localStorage Persistence + Flask API Integration Hooks)
+       Member 3 (Backend Developer) can swap each method below with fetch()
+       calls to the Flask REST API endpoints noted in the comments.
+    ========================================================================== */
+    const STORAGE_KEY = 'electroloop_m2_products_v1';
+
+    const ProductStore = {
+      // GET /api/products
+      getAll() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            const seeded = getSeedProducts();
+            this.saveAll(seeded);
+            return seeded;
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          console.error('ProductStore.getAll error:', err);
+          return getSeedProducts();
+        }
+      },
+
+      saveAll(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+          return true;
+        } catch (err) {
+          console.error('ProductStore.saveAll quota error:', err);
+          showToast('Storage quota reached! Try removing or using fewer large uploaded images.', 'danger');
+          return false;
+        }
+      },
+
+      // POST /api/products
+      add(product) {
+        const list = this.getAll();
+        product.id = 'el-' + Date.now();
+        product.createdAt = Date.now();
+        list.unshift(product);
+        if (!this.saveAll(list)) return null;
+        return product;
+      },
+
+      // PUT /api/products/<id>
+      update(id, updates) {
+        const list = this.getAll();
+        const idx = list.findIndex(p => p.id === id);
+        if (idx === -1) return null;
+        list[idx] = { ...list[idx], ...updates };
+        if (!this.saveAll(list)) return null;
+        return list[idx];
+      },
+
+      // DELETE /api/products/<id>
+      remove(id) {
+        const list = this.getAll().filter(p => p.id !== id);
+        return this.saveAll(list);
+      },
+
+      getById(id) {
+        return this.getAll().find(p => p.id === id) || null;
+      },
+
+      resetDemo() {
+        const seeded = getSeedProducts();
+        this.saveAll(seeded);
+        return seeded;
+      }
+    };
+
+    /* =========================================================================
+       4. APP STATE & UTILITIES
+    ========================================================================== */
+    let formImages = [];          // Images being edited in the Add/Edit form
+    let modalImages = [];         // Images being edited in the standalone Image Manager modal
+    let modalProductId = null;    // Active product ID in Image Manager modal
+    let activeDetailProduct = null;
+    let activeGalleryIdx = 0;
+    let tableSort = { field: 'newest', dir: 'desc' };
+
+    let detailModalBs, imgModalBs, confirmModalBs;
+
+    function formatINR(num) {
+      const val = Number(num) || 0;
+      return '₹' + val.toLocaleString('en-IN');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getStatusBadgeClass(status) {
+      if (status === 'Available') return 'badge-status-available';
+      if (status === 'Reserved') return 'badge-status-reserved';
+      return 'badge-status-sold';
+    }
+
+    function getDiscountPercent(price, orig) {
+      const p = Number(price), o = Number(orig);
+      if (!o || o <= p) return 0;
+      return Math.round(((o - p) / o) * 100);
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const id = 'toast-' + Date.now();
+      const bg = type === 'danger' ? 'bg-danger' : type === 'warning' ? 'bg-warning text-dark' : type === 'info' ? 'bg-primary' : 'bg-success';
+      const icon = type === 'danger' ? 'bi-exclamation-circle-fill' : type === 'info' ? 'bi-info-circle-fill' : 'bi-check-circle-fill';
+      const el = document.createElement('div');
+      el.className = `toast align-items-center text-white ${bg} border-0 shadow`;
+      el.id = id;
+      el.setAttribute('role', 'alert');
+      el.innerHTML = `
+        <div class="d-flex">
+          <div class="toast-body d-flex align-items-center gap-2 fw-medium">
+            <i class="bi ${icon}"></i>
+            <span>${escapeHtml(message)}</span>
+          </div>
+          <button type="button" class="btn-close ${type === 'warning' ? '' : 'btn-close-white'} me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+      `;
+      container.appendChild(el);
+      const toast = new bootstrap.Toast(el, { delay: 3200 });
+      toast.show();
+      el.addEventListener('hidden.bs.toast', () => el.remove());
+    }
+
+    /* =========================================================================
+       5. NAVIGATION & KPI SUMMARY
+    ========================================================================== */
+    function switchSection(name, resetForm = false) {
+      document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.el-nav-tab').forEach(t => t.classList.remove('active'));
+
+      document.getElementById('view-' + name).classList.add('active');
+      document.getElementById('tab-' + name).classList.add('active');
+
+      if (name === 'sell' && resetForm) {
+        resetProductForm();
+      }
+      if (name === 'buy') applyFilters();
+      if (name === 'manage') renderManageTable();
+      updateKPIs();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateKPIs() {
+      const products = ProductStore.getAll();
+      const total = products.length;
+      const available = products.filter(p => p.status === 'Available').length;
+      const sold = products.filter(p => p.status === 'Sold').length;
+      const images = products.reduce((sum, p) => sum + (Array.isArray(p.images) ? p.images.length : 0), 0);
+
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-available').textContent = available;
+      document.getElementById('kpi-sold').textContent = sold;
+      document.getElementById('kpi-images').textContent = images;
+    }
+
+    /* =========================================================================
+       6. SEARCH, FILTER, SORT & RENDER BUY GRID
+    ========================================================================== */
+    function handlePricePresetChange() {
+      const val = document.getElementById('filter-price-preset').value;
+      const minEl = document.getElementById('filter-min-price');
+      const maxEl = document.getElementById('filter-max-price');
+      if (!val) {
+        minEl.value = '';
+        maxEl.value = '';
+      } else {
+        const [min, max] = val.split('-');
+        minEl.value = min;
+        maxEl.value = max === '9999999' ? '' : max;
+      }
+      applyFilters();
+    }
+
+    function clearPresetAndFilter() {
+      document.getElementById('filter-price-preset').value = '';
+      applyFilters();
+    }
+
+    function clearAllFilters(notify = false) {
+      document.getElementById('filter-search').value = '';
+      document.getElementById('filter-category').value = '';
+      document.getElementById('filter-condition').value = '';
+      document.getElementById('filter-status').value = '';
+      document.getElementById('filter-price-preset').value = '';
+      document.getElementById('filter-min-price').value = '';
+      document.getElementById('filter-max-price').value = '';
+      document.getElementById('filter-sort').value = 'newest';
+      applyFilters();
+      if (notify) showToast('All filters cleared.', 'info');
+    }
+
+    function applyFilters() {
+      const all = ProductStore.getAll();
+      const q = document.getElementById('filter-search').value.trim().toLowerCase();
+      const cat = document.getElementById('filter-category').value;
+      const cond = document.getElementById('filter-condition').value;
+      const stat = document.getElementById('filter-status').value;
+      const minP = document.getElementById('filter-min-price').value;
+      const maxP = document.getElementById('filter-max-price').value;
+      const sort = document.getElementById('filter-sort').value;
+
+      let filtered = all.filter(p => {
+        if (q) {
+          const hay = [p.title, p.brand, p.category, p.description, p.location, p.sellerName].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (cat && p.category !== cat) return false;
+        if (cond && p.condition !== cond) return false;
+        if (stat && p.status !== stat) return false;
+        if (minP !== '' && Number(p.price) < Number(minP)) return false;
+        if (maxP !== '' && Number(p.price) > Number(maxP)) return false;
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sort === 'price-asc') return Number(a.price) - Number(b.price);
+        if (sort === 'price-desc') return Number(b.price) - Number(a.price);
+        if (sort === 'title-asc') return a.title.localeCompare(b.title);
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      document.getElementById('results-counter').textContent = `Showing ${filtered.length} of ${all.length} products`;
+      renderActiveChips({ q, cat, cond, stat, minP, maxP });
+      renderProductGrid(filtered);
+      updateKPIs();
+    }
+
+    function renderActiveChips({ q, cat, cond, stat, minP, maxP }) {
+      const wrap = document.getElementById('active-filter-chips');
+      const chips = [];
+      if (q) chips.push({ label: `Search: "${q}"`, clear: () => { document.getElementById('filter-search').value = ''; } });
+      if (cat) chips.push({ label: `Category: ${cat}`, clear: () => { document.getElementById('filter-category').value = ''; } });
+      if (cond) chips.push({ label: `Condition: ${cond}`, clear: () => { document.getElementById('filter-condition').value = ''; } });
+      if (stat) chips.push({ label: `Status: ${stat}`, clear: () => { document.getElementById('filter-status').value = ''; } });
+      if (minP !== '' || maxP !== '') {
+        const rangeTxt = `₹${minP || '0'} – ${maxP ? '₹' + maxP : 'Any'}`;
+        chips.push({
+          label: `Price: ${rangeTxt}`,
+          clear: () => {
+            document.getElementById('filter-price-preset').value = '';
+            document.getElementById('filter-min-price').value = '';
+            document.getElementById('filter-max-price').value = '';
+          }
+        });
+      }
+
+      if (!chips.length) {
+        wrap.classList.add('d-none');
+        wrap.innerHTML = '';
+        return;
+      }
+
+      wrap.classList.remove('d-none');
+      wrap.innerHTML = '';
+      chips.forEach(c => {
+        const el = document.createElement('span');
+        el.className = 'filter-chip';
+        el.innerHTML = `${escapeHtml(c.label)} <button type="button" title="Remove filter">&times;</button>`;
+        el.querySelector('button').onclick = () => { c.clear(); applyFilters(); };
+        wrap.appendChild(el);
+      });
+    }
+
+    function renderProductGrid(products) {
+      const grid = document.getElementById('products-grid');
+      const empty = document.getElementById('empty-state');
+
+      if (!products.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('d-none');
+        return;
+      }
+
+      empty.classList.add('d-none');
+      grid.innerHTML = products.map(p => {
+        const cover = (p.images && p.images[0] && p.images[0].url) ? p.images[0].url : PLACEHOLDER_IMG;
+        const imgCount = Array.isArray(p.images) ? p.images.length : 0;
+        const disc = getDiscountPercent(p.price, p.originalPrice);
+
+        return `
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <article class="product-card">
+              <div class="product-img-wrap" onclick="openProductDetail('${p.id}')">
+                <img src="${cover}" alt="${escapeHtml(p.title)}" onerror="this.src='${PLACEHOLDER_IMG}'" />
+                <span class="badge ${getStatusBadgeClass(p.status)} position-absolute top-0 start-0 m-2">${escapeHtml(p.status)}</span>
+                <span class="img-count-badge" title="View Gallery">
+                  <i class="bi bi-images me-1"></i>${imgCount} ${imgCount === 1 ? 'photo' : 'photos'}
+                </span>
+              </div>
+
+              <div class="p-3 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-1 gap-1">
+                  <span class="small fw-semibold text-truncate" style="color: var(--el-teal);">${escapeHtml(p.category)}</span>
+                  <span class="badge badge-cond" style="font-size: 0.68rem;">${escapeHtml(p.condition)}</span>
+                </div>
+
+                <h3 class="h6 fw-bold mb-1 line-clamp-2" style="min-height: 2.5rem; cursor: pointer;" onclick="openProductDetail('${p.id}')">
+                  ${escapeHtml(p.title)}
+                </h3>
+
+                <div class="d-flex flex-wrap align-items-baseline gap-2 mb-2">
+                  <span class="price-current">${formatINR(p.price)}</span>
+                  ${p.originalPrice && Number(p.originalPrice) > Number(p.price) ? `<span class="price-original">${formatINR(p.originalPrice)}</span>` : ''}
+                  ${disc > 0 ? `<span class="discount-pill">${disc}% OFF</span>` : ''}
+                </div>
+
+                <p class="small text-muted line-clamp-2 mb-2">${escapeHtml(p.description)}</p>
+
+                <div class="small text-muted mb-3 mt-auto">
+                  <div class="text-truncate"><i class="bi bi-geo-alt me-1 text-danger"></i>${escapeHtml(p.location)}</div>
+                  <div class="text-truncate"><i class="bi bi-person me-1"></i>${escapeHtml(p.sellerName)}</div>
+                </div>
+
+                <div class="d-flex gap-1 pt-2 border-top">
+                  <button class="btn btn-el-navy btn-sm flex-fill" onclick="openProductDetail('${p.id}')">
+                    View Details
+                  </button>
+                  <button class="btn btn-el-green btn-sm flex-fill" onclick="openProductDetail('${p.id}', true)">
+                    Buy / Inquire
+                  </button>
+                  <button class="btn btn-outline-secondary btn-sm" title="Edit Product" onclick="startEditProduct('${p.id}')">
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                  <button class="btn btn-outline-danger btn-sm" title="Delete Product" onclick="openConfirmDeleteModal('${p.id}')">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       7. PRODUCT DETAIL MODAL & LIGHTBOX GALLERY
+    ========================================================================== */
+    function openProductDetail(id, focusInquiry = false) {
+      const p = ProductStore.getById(id);
+      if (!p) return;
+      activeDetailProduct = p;
+      activeGalleryIdx = 0;
+
+      document.getElementById('detail-title').textContent = p.title;
+      document.getElementById('detail-subtitle').textContent = `${p.brand} • ${p.category}`;
+      document.getElementById('detail-condition').textContent = p.condition;
+      const statEl = document.getElementById('detail-status');
+      statEl.textContent = p.status;
+      statEl.className = 'badge ' + getStatusBadgeClass(p.status);
+
+      document.getElementById('detail-price').textContent = formatINR(p.price);
+      const origEl = document.getElementById('detail-original-price');
+      const discEl = document.getElementById('detail-discount');
+      const disc = getDiscountPercent(p.price, p.originalPrice);
+      if (disc > 0) {
+        origEl.textContent = formatINR(p.originalPrice);
+        discEl.textContent = `${disc}% OFF`;
+        discEl.classList.remove('d-none');
+      } else {
+        origEl.textContent = '';
+        discEl.classList.add('d-none');
+      }
+
+      document.getElementById('detail-description').textContent = p.description;
+      document.getElementById('detail-warranty').textContent = p.warranty || 'Standard seller verification';
+      document.getElementById('detail-location').textContent = p.location;
+      document.getElementById('detail-seller').textContent = p.sellerName;
+      document.getElementById('detail-contact').textContent = p.sellerContact;
+
+      const confirmBox = document.getElementById('inquiry-confirmation');
+      confirmBox.classList.add('d-none');
+
+      renderGallery();
+      detailModalBs.show();
+      if (focusInquiry) {
+        sendDemoInquiry();
+      }
+    }
+
+    function renderGallery() {
+      const p = activeDetailProduct;
+      const imgs = (p && Array.isArray(p.images) && p.images.length) ? p.images : [{ url: PLACEHOLDER_IMG, caption: 'No image available' }];
+      if (activeGalleryIdx >= imgs.length) activeGalleryIdx = 0;
+      if (activeGalleryIdx < 0) activeGalleryIdx = imgs.length - 1;
+
+      const cur = imgs[activeGalleryIdx];
+      document.getElementById('gallery-main-img').src = cur.url;
+      document.getElementById('gallery-caption').textContent = cur.caption || `Image ${activeGalleryIdx + 1} of ${imgs.length}`;
+
+      const thumbsWrap = document.getElementById('gallery-thumbs');
+      thumbsWrap.innerHTML = imgs.map((img, i) => `
+        <img src="${img.url}" class="gallery-thumb ${i === activeGalleryIdx ? 'active' : ''}"
+             alt="Thumbnail ${i + 1}" onclick="activeGalleryIdx=${i}; renderGallery();"
+             onerror="this.src='${PLACEHOLDER_IMG}'" />
+      `).join('');
+    }
+
+    function stepGallery(delta) {
+      activeGalleryIdx += delta;
+      renderGallery();
+    }
+
+    function sendDemoInquiry() {
+      if (!activeDetailProduct) return;
+      document.getElementById('inquiry-confirmation').classList.remove('d-none');
+      showToast(`Inquiry sent to ${activeDetailProduct.sellerName} for "${activeDetailProduct.title}"!`, 'success');
+    }
+
+    function openImageManagerFromDetail() {
+      if (!activeDetailProduct) return;
+      detailModalBs.hide();
+      openImageManagerModal(activeDetailProduct.id);
+    }
+
+    function editFromDetail() {
+      if (!activeDetailProduct) return;
+      detailModalBs.hide();
+      startEditProduct(activeDetailProduct.id);
+    }
+
+    /* =========================================================================
+       8. ADD / EDIT PRODUCT FORM (CRUD)
+    ========================================================================== */
+    function resetProductForm() {
+      document.getElementById('product-form').reset();
+      document.getElementById('prod-id').value = '';
+      document.getElementById('form-heading').innerHTML = '<i class="bi bi-plus-circle-fill text-success me-2"></i>List a New Electronic Product';
+      document.getElementById('form-submit-btn').innerHTML = '<i class="bi bi-check2-circle me-1"></i> Publish Product';
+      formImages = [];
+      renderImageManagerGrid('form');
+    }
+
+    function startEditProduct(id) {
+      const p = ProductStore.getById(id);
+      if (!p) return;
+
+      switchSection('sell', false);
+      document.getElementById('prod-id').value = p.id;
+      document.getElementById('prod-title').value = p.title;
+      document.getElementById('prod-brand').value = p.brand;
+      document.getElementById('prod-category').value = p.category;
+      document.getElementById('prod-condition').value = p.condition;
+      document.getElementById('prod-status').value = p.status;
+      document.getElementById('prod-price').value = p.price;
+      document.getElementById('prod-original-price').value = p.originalPrice || '';
+      document.getElementById('prod-location').value = p.location;
+      document.getElementById('prod-seller-name').value = p.sellerName;
+      document.getElementById('prod-seller-contact').value = p.sellerContact;
+      document.getElementById('prod-warranty').value = p.warranty || '';
+      document.getElementById('prod-description').value = p.description;
+
+      formImages = Array.isArray(p.images) ? p.images.map(img => ({ ...img })) : [];
+      renderImageManagerGrid('form');
+
+      document.getElementById('form-heading').innerHTML = '<i class="bi bi-pencil-square text-primary me-2"></i>Edit Product Listing';
+      document.getElementById('form-submit-btn').innerHTML = '<i class="bi bi-save2 me-1"></i> Update Product';
+    }
+
+    function cancelEditAndGoBack() {
+      switchSection('buy');
+    }
+
+    function handleProductSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('prod-id').value;
+
+      const payload = {
+        title: document.getElementById('prod-title').value.trim(),
+        brand: document.getElementById('prod-brand').value.trim(),
+        category: document.getElementById('prod-category').value,
+        condition: document.getElementById('prod-condition').value,
+        status: document.getElementById('prod-status').value,
+        price: Number(document.getElementById('prod-price').value),
+        originalPrice: document.getElementById('prod-original-price').value ? Number(document.getElementById('prod-original-price').value) : null,
+        location: document.getElementById('prod-location').value.trim(),
+        sellerName: document.getElementById('prod-seller-name').value.trim(),
+        sellerContact: document.getElementById('prod-seller-contact').value.trim(),
+        warranty: document.getElementById('prod-warranty').value.trim(),
+        description: document.getElementById('prod-description').value.trim(),
+        images: formImages.length ? formImages.map(i => ({ ...i })) : [{ url: PLACEHOLDER_IMG, caption: 'Default Placeholder' }]
+      };
+
+      if (id) {
+        const updated = ProductStore.update(id, payload);
+        if (updated) {
+          showToast(`Updated "${payload.title}" successfully!`, 'success');
+          switchSection('buy');
+        }
+      } else {
+        const added = ProductStore.add(payload);
+        if (added) {
+          showToast(`Published "${payload.title}" to the marketplace!`, 'success');
+          resetProductForm();
+          switchSection('buy');
+        }
+      }
+    }
+
+    /* =========================================================================
+       9. MANAGE LISTINGS & IMAGES TABLE
+    ========================================================================== */
+    function sortTableBy(field) {
+      if (tableSort.field === field) {
+        tableSort.dir = tableSort.dir === 'asc' ? 'desc' : 'asc';
+      } else {
+        tableSort.field = field;
+        tableSort.dir = 'asc';
+      }
+      renderManageTable();
+    }
+
+    function renderManageTable() {
+      const tbody = document.getElementById('manage-table-body');
+      let list = ProductStore.getAll();
+
+      list.sort((a, b) => {
+        let cmp = 0;
+        if (tableSort.field === 'price') cmp = Number(a.price) - Number(b.price);
+        else if (tableSort.field === 'category') cmp = a.category.localeCompare(b.category);
+        else cmp = (b.createdAt || 0) - (a.createdAt || 0);
+        return tableSort.dir === 'asc' ? cmp : -cmp;
+      });
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">No products in inventory. Click "Add New Product" to create one.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(p => {
+        const cover = (p.images && p.images[0] && p.images[0].url) ? p.images[0].url : PLACEHOLDER_IMG;
+        const imgCount = Array.isArray(p.images) ? p.images.length : 0;
+
+        return `
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <img src="${cover}" class="table-thumb" alt="" onerror="this.src='${PLACEHOLDER_IMG}'" />
+                <div>
+                  <div class="fw-bold small">${escapeHtml(p.title)}</div>
+                  <div class="text-muted" style="font-size: 0.75rem;">${escapeHtml(p.brand)} • ${escapeHtml(p.condition)} • ${escapeHtml(p.location)}</div>
+                </div>
+              </div>
+            </td>
+            <td class="small">${escapeHtml(p.category)}</td>
+            <td class="fw-bold small">${formatINR(p.price)}</td>
+            <td>
+              <select class="form-select form-select-sm" style="width: 125px;" onchange="quickUpdateStatus('${p.id}', this.value)">
+                <option value="Available" ${p.status === 'Available' ? 'selected' : ''}>Available</option>
+                <option value="Reserved" ${p.status === 'Reserved' ? 'selected' : ''}>Reserved</option>
+                <option value="Sold" ${p.status === 'Sold' ? 'selected' : ''}>Sold</option>
+              </select>
+            </td>
+            <td>
+              <button class="btn btn-outline-primary btn-sm" onclick="openImageManagerModal('${p.id}')">
+                <i class="bi bi-images me-1"></i>Manage (${imgCount})
+              </button>
+            </td>
+            <td class="text-end text-nowrap">
+              <button class="btn btn-outline-secondary btn-sm me-1" title="Edit" onclick="startEditProduct('${p.id}')">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button class="btn btn-outline-danger btn-sm" title="Delete" onclick="openConfirmDeleteModal('${p.id}')">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function quickUpdateStatus(id, status) {
+      const updated = ProductStore.update(id, { status });
+      if (updated) {
+        updateKPIs();
+        showToast(`Status updated to "${status}".`, 'info');
+      }
+    }
+
+    /* =========================================================================
+       10. DEDICATED IMAGE MANAGER (Upload/Compress, URL, Cover, Reorder, Delete)
+    ========================================================================== */
+    function openImageManagerModal(productId) {
+      const p = ProductStore.getById(productId);
+      if (!p) return;
+      modalProductId = productId;
+      modalImages = Array.isArray(p.images) ? p.images.map(i => ({ ...i })) : [];
+      document.getElementById('img-modal-product-name').textContent = p.title;
+      document.getElementById('modal-img-url').value = '';
+      document.getElementById('modal-img-caption').value = '';
+      renderImageManagerGrid('modal');
+      imgModalBs.show();
+    }
+
+    function saveModalImages() {
+      if (!modalProductId) return;
+      const toSave = modalImages.length ? modalImages : [{ url: PLACEHOLDER_IMG, caption: 'Default Placeholder' }];
+      const updated = ProductStore.update(modalProductId, { images: toSave });
+      if (updated) {
+        imgModalBs.hide();
+        renderManageTable();
+        applyFilters();
+        showToast('Product images saved successfully!', 'success');
+      }
+    }
+
+    function getTargetImagesArray(target) {
+      return target === 'modal' ? modalImages : formImages;
+    }
+
+    function compressImageFile(file, maxWidth = 800, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Failed to read file'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image file'));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleFileUpload(files, target) {
+      if (!files || !files.length) return;
+      const arr = getTargetImagesArray(target);
+      let added = 0;
+
+      for (const file of files) {
+        if (!file.type.startsWith('image/')) continue;
+        try {
+          const dataUrl = await compressImageFile(file, 800, 0.78);
+          arr.push({ url: dataUrl, caption: file.name.replace(/\.[^.]+$/, '') });
+          added++;
+        } catch (err) {
+          showToast(`Could not process "${file.name}".`, 'danger');
+        }
+      }
+
+      if (added > 0) {
+        renderImageManagerGrid(target);
+        showToast(`Uploaded ${added} image${added > 1 ? 's' : ''} (auto-compressed).`, 'success');
+      }
+      document.getElementById(target + '-file-input').value = '';
+    }
+
+    function handleAddImageUrl(target) {
+      const urlInput = document.getElementById(target + '-img-url');
+      const capInput = document.getElementById(target + '-img-caption');
+      const url = urlInput.value.trim();
+      if (!url) {
+        showToast('Please enter a valid image URL.', 'warning');
+        return;
+      }
+      try {
+        new URL(url);
+      } catch {
+        showToast('Invalid URL format. Include https://', 'danger');
+        return;
+      }
+
+      const arr = getTargetImagesArray(target);
+      arr.push({ url, caption: capInput.value.trim() || 'Product image' });
+      urlInput.value = '';
+      capInput.value = '';
+      renderImageManagerGrid(target);
+      showToast('Image URL added!', 'success');
+    }
+
+    function setCoverImage(target, index) {
+      const arr = getTargetImagesArray(target);
+      if (index <= 0 || index >= arr.length) return;
+      const [item] = arr.splice(index, 1);
+      arr.unshift(item);
+      renderImageManagerGrid(target);
+      showToast('Cover image updated.', 'info');
+    }
+
+    function moveImage(target, index, dir) {
+      const arr = getTargetImagesArray(target);
+      const next = index + dir;
+      if (next < 0 || next >= arr.length) return;
+      [arr[index], arr[next]] = [arr[next], arr[index]];
+      renderImageManagerGrid(target);
+    }
+
+    function removeImage(target, index) {
+      const arr = getTargetImagesArray(target);
+      arr.splice(index, 1);
+      renderImageManagerGrid(target);
+      showToast('Image removed.', 'info');
+    }
+
+    function updateImageCaption(target, index, val) {
+      const arr = getTargetImagesArray(target);
+      if (arr[index]) arr[index].caption = val;
+    }
+
+    function renderImageManagerGrid(target) {
+      const arr = getTargetImagesArray(target);
+      const grid = document.getElementById(target + '-images-grid');
+      const badge = document.getElementById(target + '-img-count');
+      badge.textContent = `${arr.length} image${arr.length === 1 ? '' : 's'}${target === 'form' ? ' attached' : ''}`;
+
+      if (!arr.length) {
+        grid.innerHTML = `<div class="col-12"><div class="text-center text-muted small py-3 border rounded-3 bg-light">No images added yet. A clean placeholder will be shown until you upload or add a URL.</div></div>`;
+        return;
+      }
+
+      grid.innerHTML = arr.map((img, i) => `
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="img-manager-card ${i === 0 ? 'is-cover' : ''}">
+            ${i === 0 ? '<span class="cover-ribbon"><i class="bi bi-star-fill me-1"></i>Cover</span>' : ''}
+            <img src="${img.url}" class="img-manager-thumb" alt="Product image ${i + 1}" onerror="this.src='${PLACEHOLDER_IMG}'" />
+            <div class="p-2">
+              <input type="text" class="form-control form-control-sm mb-2" value="${escapeHtml(img.caption || '')}"
+                     placeholder="Image caption" onchange="updateImageCaption('${target}', ${i}, this.value)" />
+              <div class="d-flex justify-content-between align-items-center gap-1">
+                <div class="btn-group btn-group-sm">
+                  <button type="button" class="btn btn-outline-secondary" title="Move Left" onclick="moveImage('${target}', ${i}, -1)" ${i === 0 ? 'disabled' : ''}>
+                    <i class="bi bi-arrow-left"></i>
+                  </button>
+                  <button type="button" class="btn btn-outline-secondary" title="Move Right" onclick="moveImage('${target}', ${i}, 1)" ${i === arr.length - 1 ? 'disabled' : ''}>
+                    <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+                ${i !== 0 ? `<button type="button" class="btn btn-outline-success btn-sm" title="Set as Cover" onclick="setCoverImage('${target}', ${i})"><i class="bi bi-star"></i></button>` : ''}
+                <button type="button" class="btn btn-outline-danger btn-sm" title="Delete Image" onclick="removeImage('${target}', ${i})">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setupDropzone(elId, target) {
+      const dz = document.getElementById(elId);
+      ['dragenter', 'dragover'].forEach(evt => {
+        dz.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dz.classList.add('dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evt => {
+        dz.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dz.classList.remove('dragover');
+        });
+      });
+      dz.addEventListener('drop', (e) => {
+        handleFileUpload(e.dataTransfer.files, target);
+      });
+    }
+
+    /* =========================================================================
+       11. CONFIRMATION MODALS (Delete Product / Reset Demo Data)
+    ========================================================================== */
+    function openConfirmDeleteModal(id) {
+      const p = ProductStore.getById(id);
+      if (!p) return;
+      document.getElementById('confirm-modal-title').innerHTML = '<i class="bi bi-trash3-fill me-1"></i> Delete Product';
+      document.getElementById('confirm-modal-body').textContent = `Are you sure you want to permanently delete "${p.title}"?`;
+      const btn = document.getElementById('confirm-modal-btn');
+      btn.textContent = 'Delete';
+      btn.onclick = () => {
+        ProductStore.remove(id);
+        confirmModalBs.hide();
+        applyFilters();
+        renderManageTable();
+        showToast(`Deleted "${p.title}".`, 'info');
+      };
+      confirmModalBs.show();
+    }
+
+    function openConfirmResetModal() {
+      document.getElementById('confirm-modal-title').innerHTML = '<i class="bi bi-arrow-clockwise me-1"></i> Reset Demo Data';
+      document.getElementById('confirm-modal-body').textContent = 'This will restore the 8 default ElectroLoop demo products and discard your local changes.';
+      const btn = document.getElementById('confirm-modal-btn');
+      btn.textContent = 'Reset Data';
+      btn.onclick = () => {
+        ProductStore.resetDemo();
+        confirmModalBs.hide();
+        applyFilters();
+        renderManageTable();
+        showToast('Demo marketplace data restored!', 'success');
+      };
+      confirmModalBs.show();
+    }
+
+    /* =========================================================================
+       12. INITIALIZATION
+    ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      detailModalBs = new bootstrap.Modal(document.getElementById('productDetailModal'));
+      imgModalBs = new bootstrap.Modal(document.getElementById('imageManagerModal'));
+      confirmModalBs = new bootstrap.Modal(document.getElementById('confirmModal'));
+
+      setupDropzone('form-dropzone', 'form');
+      setupDropzone('modal-dropzone', 'modal');
+
+      applyFilters();
+      renderImageManagerGrid('form');
+    });
+  </script>
+</body>
+</html>
